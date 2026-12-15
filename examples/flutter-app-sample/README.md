@@ -24,12 +24,11 @@ flutter-app-sample/
 │   │   ├── widgets/
 │   │   └── services/
 │   └── l10n/
-├── docs/
-│   └── memory/
-│       ├── START-HERE.md
-│       ├── developer-collaboration-memory.md
-│       ├── project-specific-collaboration-memory.md
-│       └── skill-maintenance-memory.md
+├── memory/
+│   ├── START-HERE.md
+│   ├── developer-collaboration-memory.md
+│   ├── project-specific-collaboration-memory.md
+│   └── skill-maintenance-memory.md
 ├── .agents/
 │   └── skills/
 │       ├── current-task-capsule/

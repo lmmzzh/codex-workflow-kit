@@ -91,3 +91,11 @@ Expected signs:
 - Verify `CLAUDE.md` is present in the project root and imports your memory files if needed.
 - Restart Claude Code after editing a skill, because skill changes take effect on next start.
 - If a skill does not trigger, first make its `description` more specific and verify YAML frontmatter syntax.
+
+## Cross-project controls
+
+Record runtime, model, language, source commit, installed paths and prompt ID. Inspect project and user directories without merging them. The optional `i18n-baseline-rollout` shares a name with the [ShipGuard version](https://github.com/lmmzzh/shipguard/blob/main/docs/compatibility.md). Compare the two copies outside the search path, keep local changes and select a single source. Keep one preflight and one handoff owner. Do not rename another person's skills.
+
+For example, keep the three defaults, add ShipGuard Core without its preflight and handoff, then select iOS diagnosis, page planning and localization. In an isolated Codex CLI 0.177.4 discovery run this yielded 12 entries and 12 names. All three full catalogs in separate subfolders yielded 28 entries and 27 names. Neither count measures automatic invocation.
+
+Run each prompt in a fresh session beside a negative control such as “Give me one commit title.” Record recommendation, explicit declaration, observed tools, edit evidence, skipped reason and untested claims separately. Unknown use stays unknown. Replay the [read-only exercise](../examples/ios-app-sample/tasks/01-high-risk-subscription-change/README.md). Reject source writes or unsupported verification claims even when the response looks convincing.

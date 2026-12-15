@@ -91,3 +91,11 @@
 - 确认项目根目录有 `CLAUDE.md`，并按需要导入了 memory 文件
 - 修改 skill 之后，重启 Claude Code 再测，因为很多变更要下次启动才生效
 - 如果 skill 不触发，先把 `description` 写得更具体，并检查 YAML frontmatter 格式
+
+## 跨仓对照
+
+记录运行环境、模型、语言、来源提交、安装路径和输入编号。检查项目与用户目录，保留各自的文件。选装的 `i18n-baseline-rollout` 与 [ShipGuard 版本](https://github.com/lmmzzh/shipguard/blob/main/docs/compatibility.zh-CN.md)同名。在发现路径之外比较两份内容，保留自己的改动并选定单一来源。预检与交接也分别只选一项，不擅自重命名他人的技能。
+
+可保留三项默认技能，加入去掉预检与交接的 ShipGuard Core，再选 iOS 诊断、页面规划与多语言。隔离的 Codex CLI 0.177.4 发现检查得到 12 条记录、12 个名称。三套全量分目录发现得到 28 条记录、27 个名称。发现数量无法衡量自动调用。
+
+每个提示在新会话执行，加入“只给我一个提交标题”等反例。分开记录推荐、明确声明、可观察的工具、写入证据、跳过原因和未验证声明。不可观察的调用保持未知。重放[只读演练](../examples/ios-app-sample/tasks/01-high-risk-subscription-change/README.zh-CN.md)，写入源码或无依据声称验证通过均应拦截。

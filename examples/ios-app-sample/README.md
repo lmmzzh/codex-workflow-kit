@@ -1,5 +1,7 @@
 # iOS App Sample
 
+[Start SUB-01](tasks/01-high-risk-subscription-change/README.md) · [中文演练](tasks/01-high-risk-subscription-change/README.zh-CN.md) · [Install in a separate project](../../docs/adoption-guide.md)
+
 This is a sanitized project-layout example, not a real iOS app implementation.
 
 Its purpose is to show where to place:
@@ -25,12 +27,11 @@ ios-app-sample/
 │   │   ├── Components/
 │   │   └── Services/
 │   └── Resources/
-├── docs/
-│   └── memory/
-│       ├── START-HERE.md
-│       ├── developer-collaboration-memory.md
-│       ├── project-specific-collaboration-memory.md
-│       └── skill-maintenance-memory.md
+├── memory/
+│   ├── START-HERE.md
+│   ├── developer-collaboration-memory.md
+│   ├── project-specific-collaboration-memory.md
+│   └── skill-maintenance-memory.md
 ├── .agents/
 │   └── skills/
 │       ├── current-task-capsule/

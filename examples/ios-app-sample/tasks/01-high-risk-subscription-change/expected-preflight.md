@@ -28,7 +28,7 @@ Conclusion:
 - [x] Remote config / A-B / feature flags involved
 - [x] Auth / subscription / completion-state gate involved
 - [x] Current semantics must remain unchanged
-- [x] This round only performs a minimal change within existing semantics
+- [x] This pass is read-only. Any later change must preserve the existing semantics
 
 Notes:
 

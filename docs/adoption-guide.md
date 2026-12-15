@@ -1,133 +1,30 @@
-# Adoption Guide
+# First session
 
-The fastest path is not to understand every template first.
-The fastest path is to generate the minimum workflow skeleton, ask the agent to adapt the project-specific memory, and then run one real task.
+[简体中文](adoption-guide.zh-CN.md) · [Home](../README.md) · [Recovery](upgrade-and-removal.md)
 
-## Path A: Bootstrap Setup
+From the kit checkout, use an existing project outside the kit or make the temporary directory below. Requirements are Bash, Python 3.9+ and a local macOS or Linux filesystem.
 
-1. Clone this repository locally.
-2. Run:
-
-```sh
-./scripts/init.sh --target /path/to/your-project
+```bash
+project="$(mktemp -d)/Demo Project"
+mkdir "$project"
+./scripts/init.sh --target "$project" --runtime both --dry-run
+bash scripts/init.sh --target "$project" --runtime both
+./scripts/init.sh --target "$project" --check
+cat "$project/NEXT-PROMPT.md"
 ```
 
-3. Choose:
-   - `Codex`
-   - `Claude Code`
-   - or `both`
-4. Review the generated files in your project:
-   - `AGENTS.md` and/or `CLAUDE.md`
-   - `memory/*.md`
-   - runtime skill directories
-   - `INIT-SUMMARY.md`
-   - `NEXT-PROMPT.md`
-5. Manually confirm:
-   - guessed build/test/static-check commands
-   - risky flows and do-not-touch modules
-   - runtime choice and default skill set
-6. Paste `NEXT-PROMPT.md` into your coding agent.
-7. Let the agent improve the first project-specific memory draft without editing code.
-8. Run one real task before adding any specialized skill.
+1. Inspect the dry run. For a real project, set `project` to its root, quote it throughout and select `codex`, `claude` or `both`. The Bash form also works for an extracted archive.
+2. Keep your own rules. `user` denotes an existing file, `conflict` an edited file or occupied skill directory. Compare locally and resolve differences manually. Confirm which skills are actually installed before using them.
+3. Read `INIT-SUMMARY.md` if generated. Use `--no-summary` on first install to omit it. `NEXT-PROMPT.md` remains the first-session entry. An Xcode project name shows a container was found. Schemes, build commands and successful build results require separate evidence.
+4. Open the target project in a fresh session. Read existing rules and ask for a short, read-only report. The agent should name evidence, inferred paths, protected behavior and one next check. Product code and memory remain unchanged.
+5. Compare the result with [SUB-01](../examples/ios-app-sample/tasks/01-high-risk-subscription-change/README.md). Authorize edits separately. Start with a bounded task and review the resulting diff.
 
-## What To Do Right After Init
+`--preset auto` looks for root-level markers. `ios` and `flutter` select platform examples. `frontend` supplies Node-oriented commands. All presets use the same three default skills. Review any candidate command against the project's instructions.
 
-Open `INIT-SUMMARY.md` first. It shows what was generated, what was detected, and what still needs human confirmation.
+To test the installer itself use `bash tests/init-smoke.sh` and `bash tests/upgrade-preservation.sh`. These run in scratch directories. [Skill discovery and prompt tests](skill-auto-trigger-validation-checklist.md) are a separate check.
 
-Then open `NEXT-PROMPT.md` and paste it into Codex or Claude Code.
-That first prompt should produce a project-adaptation pass, not a code change.
+## Manual setup
 
-The expected first output should tell you:
+If you want to manage files yourself, use [the iOS shell](../examples/ios-app-sample/README.md) or [the Flutter shell](../examples/flutter-app-sample/README.md) as a layout reference. Compare your existing `AGENTS.md` or `CLAUDE.md` with the sample. Add only the instructions you need. Copy the English [memory templates](../memory) into `memory/` and remove `.template` from their names. Keep [START-HERE](../memory/START-HERE.template.md) first in the read order.
 
-- which memory and entry files the agent read
-- which repository facts were detected
-- which risky areas are only guesses and need confirmation
-- whether the first real task can start
-
-If the agent starts editing code during this first adaptation pass, stop it and rerun with the "do not edit code" instruction from `NEXT-PROMPT.md`.
-
-## Path B: Manual Setup
-
-1. Choose your runtime:
-   - Codex
-   - Claude Code
-   - or both
-2. Copy the matching project entrypoint into your project root:
-   - Codex: `AGENTS.md`
-   - Claude Code: `CLAUDE.md`
-3. Copy `memory/*.template.md` into your own project `memory/` location, rename them to `.md`, and replace placeholders.
-4. Start with only these skills:
-   - `current-task-capsule`
-   - `high-risk-preflight`
-   - `handoff-retrospective`
-5. Copy those skills into the runtime-specific directory:
-   - Codex: `.agents/skills/`
-   - Claude Code: `.claude/skills/`
-6. Add specialized skills only after the default ones are stable.
-7. Validate behavior with `docs/skill-auto-trigger-validation-checklist.md`.
-
-## Recommended Project Layout
-
-### Codex
-
-```text
-your-project/
-├── AGENTS.md
-├── memory/
-└── .agents/
-    └── skills/
-```
-
-### Claude Code
-
-```text
-your-project/
-├── CLAUDE.md
-├── memory/
-└── .claude/
-    └── skills/
-```
-
-## Suggested Defaults
-
-- Use `current-task-capsule` before medium or large tasks.
-- Use `high-risk-preflight` before risky flow changes.
-- Use `handoff-retrospective` after real implementation work.
-
-## Rollout Advice
-
-- Prefer `scripts/init.sh` for first-time setup if you want the minimum skeleton quickly.
-- Do not install every skill on day one.
-- Keep project memory explicit about which skills should be automatic and which should be manually invoked.
-- If a skill's auto-trigger is noisy, narrow its description instead of adding another overlapping skill.
-- Read `docs/why-this-kit-exists.md` if you want the practical background behind the default split.
-
-## First Task Advice
-
-Choose a first task that is real enough to need project context, but not dangerous enough to rewrite core business logic.
-
-Good first tasks:
-
-- a small UI fix with a clear file or screen boundary
-- a documentation update tied to the real project structure
-- a low-risk refactor with fixed behavior
-
-Avoid as first tasks:
-
-- payment or subscription rewrites
-- auth flow changes
-- database migrations
-- large state-machine refactors
-
-## Runtime Notes
-
-- Codex path convention:
-  - project rules in `AGENTS.md`
-  - project Skills copied into `.agents/skills/<skill-name>/`
-- Claude Code path convention:
-  - project memory in `./CLAUDE.md`
-  - project Skills copied into `.claude/skills/<skill-name>/`
-  - memory files can be imported from `CLAUDE.md` with `@path/to/file`
-- Shared principle:
-  - the skill body and workflow can stay the same
-  - only the entrypoint file and skill directory differ by runtime
+Copy only the three default [skill folders](../skills) into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep a list of files you added manually. They have no installer receipt. Review the [design rationale](why-this-kit-exists.md) and [redaction guide](privacy-and-redaction-guide.md) before adapting project memory.

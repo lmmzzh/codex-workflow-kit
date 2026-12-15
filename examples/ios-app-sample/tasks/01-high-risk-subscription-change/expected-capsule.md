@@ -2,7 +2,7 @@
 
 ## 1. One Goal
 
-- Replace the old subscription page handoff with the new subscription page.
+- Assess a future page replacement without changing the implementation.
 
 ## 2. Explicit Non-Goals
 
@@ -25,7 +25,7 @@
   - restore-purchase service
   - subscription entitlement service
 
-## 4. Acceptance Criteria
+## 4. Acceptance Criteria for a Later, Authorized Change
 
 - The existing control point still decides when the subscription page appears.
 - Only the page handoff changes inside the existing branch.
