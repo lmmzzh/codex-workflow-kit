@@ -2,7 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [v0.2.0](https://github.com/lmmzzh/codex-workflow-kit/releases/tag/v0.2.0) · [Adoption guide](docs/adoption-guide.md) · [Update or undo](docs/upgrade-and-removal.md) · [Changelog](CHANGELOG.md)
 
-Set up project instructions, memory templates and three skills for Codex or Claude Code. Preview every file, preserve existing project rules and begin with a read-only assessment.
+**Bring AI in. Keep your rules.** Set up project instructions, memory templates and three skills for Codex or Claude Code. Preview every file, preserve existing project rules and begin with a read-only assessment.
+
+[![The setup preview keeps AGENTS.md and proposes adding CLAUDE.md and NEXT-PROMPT.md.](assets/codex-workflow-kit.gif)](docs/adoption-guide.md)
 
 [Walk through a fictional subscription screen change](examples/ios-app-sample/tasks/01-high-risk-subscription-change/README.md) · [Flutter project shell](examples/flutter-app-sample/README.md)
 

@@ -2,7 +2,9 @@
 
 [English](README.md) · [v0.2.0](https://github.com/lmmzzh/codex-workflow-kit/releases/tag/v0.2.0) · [接入指南](docs/adoption-guide.zh-CN.md) · [升级与恢复](docs/upgrade-and-removal.zh-CN.md) · [变更记录](CHANGELOG.md)
 
-为 Codex 或 Claude Code 接入项目指令、记忆模板与三项技能。先预览每个文件，保留已有规则，首轮只读分析。
+**接入 AI，规矩照旧。** 为 Codex 或 Claude Code 接入项目指令、记忆模板与三项技能。先预览每个文件，保留已有规则，首轮只读分析。
+
+[![接入预览保留原有的 AGENTS.md，并列出待创建的 CLAUDE.md 和 NEXT-PROMPT.md。](assets/codex-workflow-kit-zh.gif)](docs/adoption-guide.zh-CN.md)
 
 [演练一次虚构的订阅页替换](examples/ios-app-sample/tasks/01-high-risk-subscription-change/README.zh-CN.md) · [Flutter 示例目录](examples/flutter-app-sample/README.md)
 
